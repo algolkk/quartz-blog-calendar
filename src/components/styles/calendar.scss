@@ -1,0 +1,161 @@
+.blog-calendar {
+  // In a "fit" sidebar the calendar has a fixed height; never let it be squeezed
+  flex-shrink: 0;
+
+  .blog-calendar-title {
+    margin: 0.5rem 0;
+  }
+
+  .blog-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+
+    button {
+      background: none;
+      border: none;
+      padding: 0 0.5rem;
+      font-size: 1.2rem;
+      line-height: 1;
+      color: var(--darkgray);
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        color: var(--secondary);
+      }
+
+      &:disabled {
+        color: var(--lightgray);
+        cursor: default;
+      }
+    }
+  }
+
+  .blog-calendar-month {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .blog-calendar-grid {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.85rem;
+    text-align: center;
+
+    tr {
+      border: none;
+    }
+
+    th,
+    td {
+      padding: 0.15rem 0;
+      border: none;
+      text-align: center;
+    }
+
+    th {
+      font-weight: 400;
+      color: var(--gray);
+    }
+
+    td {
+      color: var(--darkgray);
+
+      > a,
+      > button,
+      > span {
+        display: inline-block;
+        min-width: 1.8em;
+        line-height: 1.8em;
+        border-radius: 50%;
+      }
+
+      > a,
+      > button {
+        font-weight: 600;
+        color: var(--secondary);
+        background-color: var(--highlight);
+      }
+
+      > a {
+        // Quartz underlines/pads internal links; a day is just a number
+        padding: 0;
+        text-decoration: none;
+      }
+
+      > button {
+        border: none;
+        padding: 0;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+
+        &[aria-expanded="true"] {
+          color: var(--light);
+          background-color: var(--secondary);
+        }
+      }
+
+      &.is-today > * {
+        outline: 1px solid var(--tertiary);
+      }
+
+      &.is-current > a,
+      &.is-current > button {
+        color: var(--light);
+        background-color: var(--secondary);
+      }
+    }
+  }
+
+  .blog-calendar-daylist {
+    margin: 0.25rem 0 0;
+    padding-left: 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Up to Quartz's desktop breakpoint the right sidebar is a wrapping row below the content whose
+// items get `flex: 1` (no basis), so they never wrap: on a phone the calendar was pushed past the
+// screen. A basis makes it wrap onto its own line instead, and a maximum keeps the days from
+// spreading over the whole content width. Core's selector is
+// `.page > #quartz-body .sidebar.right > *`; one more class outranks it.
+@media all and (max-width: 1200px) {
+  .page > #quartz-body .sidebar.right > .blog-calendar {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+    // Core caps row items at 24rem; an open day list must not spill over what follows
+    max-height: none;
+  }
+}
+
+// On a phone the other items keep no basis, so they would be squeezed beside the calendar (the
+// graph to ~60px) rather than wrap: give the calendar its own line.
+@media all and (max-width: 800px) {
+  .page > #quartz-body .sidebar.right > .blog-calendar {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+// Fingers need bigger targets than a mouse pointer (~35px instead of ~24px). 7 days still fit
+// in the 16rem basis above.
+@media (pointer: coarse) {
+  .blog-calendar {
+    .blog-calendar-header button {
+      padding: 0.4rem 0.8rem;
+    }
+
+    .blog-calendar-grid td {
+      > a,
+      > button,
+      > span {
+        min-width: 2.6em;
+        line-height: 2.6em;
+      }
+    }
+  }
+}

@@ -1,42 +1,22 @@
-export { BuildCtx, CSSResource, ChangeEvent, JSResource, PageGenerator, PageMatcher, ProcessedContent, QuartzEmitterPlugin, QuartzEmitterPluginInstance, QuartzFilterPlugin, QuartzFilterPluginInstance, QuartzPageTypePlugin, QuartzPageTypePluginInstance, QuartzPluginData, QuartzTransformerPlugin, QuartzTransformerPluginInstance, StaticResources, VirtualPage } from '@quartz-community/types';
+export { BlogCalendarOptions } from './components/index.js';
+import '@quartz-community/types';
 
-interface ExampleTransformerOptions {
-    /** Token used to highlight text, defaults to ==highlight== */
-    highlightToken: string;
-    /** Add a CSS class to all headings in the rendered HTML. */
-    headingClass: string;
-    /** Enable remark-gfm for tables/task lists. */
-    enableGfm: boolean;
-    /** Enable adding slug IDs to headings. */
-    addHeadingSlugs: boolean;
+interface CalendarPost {
+    /** Title */
+    t: string;
+    /** Link, relative to the page the calendar is on */
+    h: string;
 }
-interface ExampleFilterOptions {
-    /** Allow pages marked draft: true to publish. */
-    allowDrafts: boolean;
-    /** Exclude pages that contain any of these frontmatter tags. */
-    excludeTags: string[];
-    /** Exclude paths that start with any of these prefixes (relative to content root). */
-    excludePathPrefixes: string[];
-}
-interface ExampleEmitterOptions {
-    /** Filename to emit at the site root. */
-    manifestSlug: string;
-    /** Whether to include the frontmatter block in the manifest. */
-    includeFrontmatter: boolean;
-    /** Extra metadata to write at the top level of the manifest. */
-    metadata: Record<string, unknown>;
-    /** Optional hook to transform the emitted manifest JSON string. */
-    transformManifest?: (json: string) => string;
-    /** Add a custom class to the emitted manifest <script> tag if used in HTML. */
-    manifestScriptClass?: string;
-}
-interface ExampleComponentOptions {
-    /** Text to prefix before the title */
-    prefix?: string;
-    /** Text to suffix after the title */
-    suffix?: string;
-    /** CSS class name to apply */
-    className?: string;
+/** Posts by day, keyed `YYYY-MM-DD` */
+type PostsByDay = Record<string, CalendarPost[]>;
+interface CalendarData {
+    locale: string;
+    weekStart: number;
+    posts: PostsByDay;
+    /** The day of the page's own post, if the page is one */
+    current?: string;
+    /** Label template for a day with several posts (`{count}`) */
+    postsLabel: string;
 }
 
-export type { ExampleComponentOptions, ExampleEmitterOptions, ExampleFilterOptions, ExampleTransformerOptions };
+export type { CalendarData, CalendarPost, PostsByDay };
