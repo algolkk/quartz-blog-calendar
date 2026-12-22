@@ -123,8 +123,11 @@
 // screen. A basis makes it wrap onto its own line instead, and a maximum keeps the days from
 // spreading over the whole content width. Core's selector is
 // `.page > #quartz-body .sidebar.right > *`; one more class outranks it.
+// A layout `display` (mobile-only / desktop-only) wraps the component in a `display: contents`
+// div, so the calendar is then a grandchild of the sidebar: match that too.
 @media all and (max-width: 1200px) {
-  .page > #quartz-body .sidebar.right > .blog-calendar {
+  .page > #quartz-body .sidebar.right > .blog-calendar,
+  .page > #quartz-body .sidebar.right > :is(.mobile-only, .desktop-only) > .blog-calendar {
     flex: 1 1 16rem;
     max-width: 24rem;
     // Core caps row items at 24rem; an open day list must not spill over what follows
@@ -135,7 +138,8 @@
 // On a phone the other items keep no basis, so they would be squeezed beside the calendar (the
 // graph to ~60px) rather than wrap: give the calendar its own line.
 @media all and (max-width: 800px) {
-  .page > #quartz-body .sidebar.right > .blog-calendar {
+  .page > #quartz-body .sidebar.right > .blog-calendar,
+  .page > #quartz-body .sidebar.right > :is(.mobile-only, .desktop-only) > .blog-calendar {
     flex-basis: 100%;
     max-width: none;
   }
